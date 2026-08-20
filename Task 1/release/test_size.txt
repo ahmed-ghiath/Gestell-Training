@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    826	      0	      0	    826	    33a	D:\First year of specialization\Material Mecatronis tearm 3\Gestell Training\Task 1\release\test.elf
