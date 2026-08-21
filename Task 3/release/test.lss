@@ -1,0 +1,634 @@
+
+D:\First year of specialization\Material Mecatronis tearm 3\Gestell Training\Task 3\release\test.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         0000034c  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000000  00800060  0000034c  000003c0  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .comment      0000002f  00000000  00000000  000003c0  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000003f0  2**2
+                  CONTENTS, READONLY, OCTETS
+  4 .debug_info   000004e6  00000000  00000000  0000042c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_abbrev 000004a3  00000000  00000000  00000912  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_line   0000001d  00000000  00000000  00000db5  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_str    00000196  00000000  00000000  00000dd2  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+   8:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+   c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  10:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  14:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  18:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  1c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  20:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  24:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  28:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  2c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  30:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  34:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  38:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  3c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  40:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  44:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  48:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  4c:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+  50:	0c 94 34 00 	jmp	0x68	; 0x68 <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+  60:	0e 94 8b 01 	call	0x316	; 0x316 <main>
+  64:	0c 94 a4 01 	jmp	0x348	; 0x348 <_exit>
+
+00000068 <__bad_interrupt>:
+  68:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+0000006c <BUZZER_Init>:
+  6c:	41 e0       	ldi	r20, 0x01	; 1
+  6e:	62 e0       	ldi	r22, 0x02	; 2
+  70:	80 e0       	ldi	r24, 0x00	; 0
+  72:	0e 94 4a 00 	call	0x94	; 0x94 <DIO_InitPin>
+  76:	40 e0       	ldi	r20, 0x00	; 0
+  78:	62 e0       	ldi	r22, 0x02	; 2
+  7a:	80 e0       	ldi	r24, 0x00	; 0
+  7c:	0c 94 ac 00 	jmp	0x158	; 0x158 <DIO_WritePin>
+
+00000080 <BUZZER_On>:
+  80:	41 e0       	ldi	r20, 0x01	; 1
+  82:	62 e0       	ldi	r22, 0x02	; 2
+  84:	80 e0       	ldi	r24, 0x00	; 0
+  86:	0c 94 ac 00 	jmp	0x158	; 0x158 <DIO_WritePin>
+
+0000008a <BUZZER_Off>:
+  8a:	40 e0       	ldi	r20, 0x00	; 0
+  8c:	62 e0       	ldi	r22, 0x02	; 2
+  8e:	80 e0       	ldi	r24, 0x00	; 0
+  90:	0c 94 ac 00 	jmp	0x158	; 0x158 <DIO_WritePin>
+
+00000094 <DIO_InitPin>:
+  94:	41 30       	cpi	r20, 0x01	; 1
+  96:	f9 f0       	breq	.+62     	; 0xd6 <.L17>
+  98:	e8 f4       	brcc	.+58     	; 0xd4 <.L1>
+  9a:	82 30       	cpi	r24, 0x02	; 2
+  9c:	09 f4       	brne	.+2      	; 0xa0 <L0^A+0x2>
+
+0000009e <L0^A>:
+  9e:	46 c0       	rjmp	.+140    	; 0x12c <.L9>
+  a0:	68 f4       	brcc	.+26     	; 0xbc <.L10>
+  a2:	81 15       	cp	r24, r1
+  a4:	09 f4       	brne	.+2      	; 0xa8 <L0^A+0x2>
+
+000000a6 <L0^A>:
+  a6:	4c c0       	rjmp	.+152    	; 0x140 <.L18>
+  a8:	27 b3       	in	r18, 0x17	; 23
+  aa:	81 e0       	ldi	r24, 0x01	; 1
+  ac:	01 c0       	rjmp	.+2      	; 0xb0 <.L2^B1>
+
+000000ae <.L1^B1>:
+  ae:	88 0f       	add	r24, r24
+
+000000b0 <.L2^B1>:
+  b0:	6a 95       	dec	r22
+  b2:	ea f7       	brpl	.-6      	; 0xae <.L1^B1>
+  b4:	80 95       	com	r24
+  b6:	82 23       	and	r24, r18
+  b8:	87 bb       	out	0x17, r24	; 23
+  ba:	08 95       	ret
+
+000000bc <.L10>:
+  bc:	83 30       	cpi	r24, 0x03	; 3
+  be:	09 f0       	breq	.+2      	; 0xc2 <.Lname34>
+
+000000c0 <L0^A>:
+  c0:	4a c0       	rjmp	.+148    	; 0x156 <.L19>
+  c2:	21 b3       	in	r18, 0x11	; 17
+  c4:	81 e0       	ldi	r24, 0x01	; 1
+  c6:	01 c0       	rjmp	.+2      	; 0xca <.L2^B2>
+
+000000c8 <.L1^B2>:
+  c8:	88 0f       	add	r24, r24
+
+000000ca <.L2^B2>:
+  ca:	6a 95       	dec	r22
+  cc:	ea f7       	brpl	.-6      	; 0xc8 <.L1^B2>
+  ce:	80 95       	com	r24
+  d0:	82 23       	and	r24, r18
+  d2:	81 bb       	out	0x11, r24	; 17
+
+000000d4 <.L1>:
+  d4:	08 95       	ret
+
+000000d6 <.L17>:
+  d6:	82 30       	cpi	r24, 0x02	; 2
+  d8:	b9 f0       	breq	.+46     	; 0x108 <.L3>
+  da:	58 f4       	brcc	.+22     	; 0xf2 <.L4>
+  dc:	81 15       	cp	r24, r1
+  de:	e9 f0       	breq	.+58     	; 0x11a <.L20>
+  e0:	87 b3       	in	r24, 0x17	; 23
+  e2:	21 e0       	ldi	r18, 0x01	; 1
+  e4:	01 c0       	rjmp	.+2      	; 0xe8 <.L2^B3>
+
+000000e6 <.L1^B3>:
+  e6:	22 0f       	add	r18, r18
+
+000000e8 <.L2^B3>:
+  e8:	6a 95       	dec	r22
+  ea:	ea f7       	brpl	.-6      	; 0xe6 <.L1^B3>
+  ec:	82 2b       	or	r24, r18
+  ee:	87 bb       	out	0x17, r24	; 23
+  f0:	08 95       	ret
+
+000000f2 <.L4>:
+  f2:	83 30       	cpi	r24, 0x03	; 3
+  f4:	79 f5       	brne	.+94     	; 0x154 <.L21>
+  f6:	81 b3       	in	r24, 0x11	; 17
+  f8:	21 e0       	ldi	r18, 0x01	; 1
+  fa:	01 c0       	rjmp	.+2      	; 0xfe <.L2^B4>
+
+000000fc <.L1^B4>:
+  fc:	22 0f       	add	r18, r18
+
+000000fe <.L2^B4>:
+  fe:	6a 95       	dec	r22
+ 100:	ea f7       	brpl	.-6      	; 0xfc <.L1^B4>
+ 102:	82 2b       	or	r24, r18
+ 104:	81 bb       	out	0x11, r24	; 17
+ 106:	08 95       	ret
+
+00000108 <.L3>:
+ 108:	84 b3       	in	r24, 0x14	; 20
+ 10a:	21 e0       	ldi	r18, 0x01	; 1
+ 10c:	01 c0       	rjmp	.+2      	; 0x110 <.L2^B5>
+
+0000010e <.L1^B5>:
+ 10e:	22 0f       	add	r18, r18
+
+00000110 <.L2^B5>:
+ 110:	6a 95       	dec	r22
+ 112:	ea f7       	brpl	.-6      	; 0x10e <.L1^B5>
+ 114:	82 2b       	or	r24, r18
+ 116:	84 bb       	out	0x14, r24	; 20
+ 118:	08 95       	ret
+
+0000011a <.L20>:
+ 11a:	8a b3       	in	r24, 0x1a	; 26
+ 11c:	21 e0       	ldi	r18, 0x01	; 1
+ 11e:	01 c0       	rjmp	.+2      	; 0x122 <.L2^B6>
+
+00000120 <.L1^B6>:
+ 120:	22 0f       	add	r18, r18
+
+00000122 <.L2^B6>:
+ 122:	6a 95       	dec	r22
+ 124:	ea f7       	brpl	.-6      	; 0x120 <.L1^B6>
+ 126:	82 2b       	or	r24, r18
+ 128:	8a bb       	out	0x1a, r24	; 26
+ 12a:	08 95       	ret
+
+0000012c <.L9>:
+ 12c:	24 b3       	in	r18, 0x14	; 20
+ 12e:	81 e0       	ldi	r24, 0x01	; 1
+ 130:	01 c0       	rjmp	.+2      	; 0x134 <.L2^B7>
+
+00000132 <.L1^B7>:
+ 132:	88 0f       	add	r24, r24
+
+00000134 <.L2^B7>:
+ 134:	6a 95       	dec	r22
+ 136:	ea f7       	brpl	.-6      	; 0x132 <.L1^B7>
+ 138:	80 95       	com	r24
+ 13a:	82 23       	and	r24, r18
+ 13c:	84 bb       	out	0x14, r24	; 20
+ 13e:	08 95       	ret
+
+00000140 <.L18>:
+ 140:	2a b3       	in	r18, 0x1a	; 26
+ 142:	81 e0       	ldi	r24, 0x01	; 1
+ 144:	01 c0       	rjmp	.+2      	; 0x148 <.L2^B8>
+
+00000146 <.L1^B8>:
+ 146:	88 0f       	add	r24, r24
+
+00000148 <.L2^B8>:
+ 148:	6a 95       	dec	r22
+ 14a:	ea f7       	brpl	.-6      	; 0x146 <.L1^B8>
+ 14c:	80 95       	com	r24
+ 14e:	82 23       	and	r24, r18
+ 150:	8a bb       	out	0x1a, r24	; 26
+ 152:	08 95       	ret
+
+00000154 <.L21>:
+ 154:	08 95       	ret
+
+00000156 <.L19>:
+ 156:	08 95       	ret
+
+00000158 <DIO_WritePin>:
+ 158:	41 30       	cpi	r20, 0x01	; 1
+ 15a:	f9 f0       	breq	.+62     	; 0x19a <.L37>
+ 15c:	e8 f4       	brcc	.+58     	; 0x198 <.L22>
+ 15e:	82 30       	cpi	r24, 0x02	; 2
+ 160:	09 f4       	brne	.+2      	; 0x164 <.Lname64+0x1>
+
+00000162 <L0^A>:
+ 162:	46 c0       	rjmp	.+140    	; 0x1f0 <.L30>
+ 164:	68 f4       	brcc	.+26     	; 0x180 <.L31>
+ 166:	81 15       	cp	r24, r1
+ 168:	09 f4       	brne	.+2      	; 0x16c <L0^A+0x2>
+
+0000016a <L0^A>:
+ 16a:	4c c0       	rjmp	.+152    	; 0x204 <.L38>
+ 16c:	28 b3       	in	r18, 0x18	; 24
+ 16e:	81 e0       	ldi	r24, 0x01	; 1
+ 170:	01 c0       	rjmp	.+2      	; 0x174 <.L2^B9>
+
+00000172 <.L1^B9>:
+ 172:	88 0f       	add	r24, r24
+
+00000174 <.L2^B9>:
+ 174:	6a 95       	dec	r22
+ 176:	ea f7       	brpl	.-6      	; 0x172 <.L1^B9>
+ 178:	80 95       	com	r24
+ 17a:	82 23       	and	r24, r18
+ 17c:	88 bb       	out	0x18, r24	; 24
+ 17e:	08 95       	ret
+
+00000180 <.L31>:
+ 180:	83 30       	cpi	r24, 0x03	; 3
+ 182:	09 f0       	breq	.+2      	; 0x186 <L0^A+0x2>
+
+00000184 <L0^A>:
+ 184:	4a c0       	rjmp	.+148    	; 0x21a <.L39>
+ 186:	22 b3       	in	r18, 0x12	; 18
+ 188:	81 e0       	ldi	r24, 0x01	; 1
+ 18a:	01 c0       	rjmp	.+2      	; 0x18e <.L2^B10>
+
+0000018c <.L1^B10>:
+ 18c:	88 0f       	add	r24, r24
+
+0000018e <.L2^B10>:
+ 18e:	6a 95       	dec	r22
+ 190:	ea f7       	brpl	.-6      	; 0x18c <.L1^B10>
+ 192:	80 95       	com	r24
+ 194:	82 23       	and	r24, r18
+ 196:	82 bb       	out	0x12, r24	; 18
+
+00000198 <.L22>:
+ 198:	08 95       	ret
+
+0000019a <.L37>:
+ 19a:	82 30       	cpi	r24, 0x02	; 2
+ 19c:	b9 f0       	breq	.+46     	; 0x1cc <.L24>
+ 19e:	58 f4       	brcc	.+22     	; 0x1b6 <.L25>
+ 1a0:	81 15       	cp	r24, r1
+ 1a2:	e9 f0       	breq	.+58     	; 0x1de <.L40>
+ 1a4:	88 b3       	in	r24, 0x18	; 24
+ 1a6:	21 e0       	ldi	r18, 0x01	; 1
+ 1a8:	01 c0       	rjmp	.+2      	; 0x1ac <.L2^B11>
+
+000001aa <.L1^B11>:
+ 1aa:	22 0f       	add	r18, r18
+
+000001ac <.L2^B11>:
+ 1ac:	6a 95       	dec	r22
+ 1ae:	ea f7       	brpl	.-6      	; 0x1aa <.L1^B11>
+ 1b0:	82 2b       	or	r24, r18
+ 1b2:	88 bb       	out	0x18, r24	; 24
+ 1b4:	08 95       	ret
+
+000001b6 <.L25>:
+ 1b6:	83 30       	cpi	r24, 0x03	; 3
+ 1b8:	79 f5       	brne	.+94     	; 0x218 <.L41>
+ 1ba:	82 b3       	in	r24, 0x12	; 18
+ 1bc:	21 e0       	ldi	r18, 0x01	; 1
+ 1be:	01 c0       	rjmp	.+2      	; 0x1c2 <.L2^B12>
+
+000001c0 <.L1^B12>:
+ 1c0:	22 0f       	add	r18, r18
+
+000001c2 <.L2^B12>:
+ 1c2:	6a 95       	dec	r22
+ 1c4:	ea f7       	brpl	.-6      	; 0x1c0 <.L1^B12>
+ 1c6:	82 2b       	or	r24, r18
+ 1c8:	82 bb       	out	0x12, r24	; 18
+ 1ca:	08 95       	ret
+
+000001cc <.L24>:
+ 1cc:	85 b3       	in	r24, 0x15	; 21
+ 1ce:	21 e0       	ldi	r18, 0x01	; 1
+ 1d0:	01 c0       	rjmp	.+2      	; 0x1d4 <.L2^B13>
+
+000001d2 <.L1^B13>:
+ 1d2:	22 0f       	add	r18, r18
+
+000001d4 <.L2^B13>:
+ 1d4:	6a 95       	dec	r22
+ 1d6:	ea f7       	brpl	.-6      	; 0x1d2 <.L1^B13>
+ 1d8:	82 2b       	or	r24, r18
+ 1da:	85 bb       	out	0x15, r24	; 21
+ 1dc:	08 95       	ret
+
+000001de <.L40>:
+ 1de:	8b b3       	in	r24, 0x1b	; 27
+ 1e0:	21 e0       	ldi	r18, 0x01	; 1
+ 1e2:	01 c0       	rjmp	.+2      	; 0x1e6 <.L2^B14>
+
+000001e4 <.L1^B14>:
+ 1e4:	22 0f       	add	r18, r18
+
+000001e6 <.L2^B14>:
+ 1e6:	6a 95       	dec	r22
+ 1e8:	ea f7       	brpl	.-6      	; 0x1e4 <.L1^B14>
+ 1ea:	82 2b       	or	r24, r18
+ 1ec:	8b bb       	out	0x1b, r24	; 27
+ 1ee:	08 95       	ret
+
+000001f0 <.L30>:
+ 1f0:	25 b3       	in	r18, 0x15	; 21
+ 1f2:	81 e0       	ldi	r24, 0x01	; 1
+ 1f4:	01 c0       	rjmp	.+2      	; 0x1f8 <.L2^B15>
+
+000001f6 <.L1^B15>:
+ 1f6:	88 0f       	add	r24, r24
+
+000001f8 <.L2^B15>:
+ 1f8:	6a 95       	dec	r22
+ 1fa:	ea f7       	brpl	.-6      	; 0x1f6 <.L1^B15>
+ 1fc:	80 95       	com	r24
+ 1fe:	82 23       	and	r24, r18
+ 200:	85 bb       	out	0x15, r24	; 21
+ 202:	08 95       	ret
+
+00000204 <.L38>:
+ 204:	2b b3       	in	r18, 0x1b	; 27
+ 206:	81 e0       	ldi	r24, 0x01	; 1
+ 208:	01 c0       	rjmp	.+2      	; 0x20c <.L2^B16>
+
+0000020a <.L1^B16>:
+ 20a:	88 0f       	add	r24, r24
+
+0000020c <.L2^B16>:
+ 20c:	6a 95       	dec	r22
+ 20e:	ea f7       	brpl	.-6      	; 0x20a <.L1^B16>
+ 210:	80 95       	com	r24
+ 212:	82 23       	and	r24, r18
+ 214:	8b bb       	out	0x1b, r24	; 27
+ 216:	08 95       	ret
+
+00000218 <.L41>:
+ 218:	08 95       	ret
+
+0000021a <.L39>:
+ 21a:	08 95       	ret
+
+0000021c <DIO_ReadPin>:
+ 21c:	82 30       	cpi	r24, 0x02	; 2
+ 21e:	91 f0       	breq	.+36     	; 0x244 <.L43>
+ 220:	68 f4       	brcc	.+26     	; 0x23c <.L44>
+ 222:	81 15       	cp	r24, r1
+ 224:	89 f0       	breq	.+34     	; 0x248 <.L51>
+ 226:	86 b3       	in	r24, 0x16	; 22
+
+00000228 <.L50>:
+ 228:	90 e0       	ldi	r25, 0x00	; 0
+ 22a:	02 c0       	rjmp	.+4      	; 0x230 <.L2^B17>
+
+0000022c <.L1^B17>:
+ 22c:	95 95       	asr	r25
+ 22e:	87 95       	ror	r24
+
+00000230 <.L2^B17>:
+ 230:	6a 95       	dec	r22
+ 232:	e2 f7       	brpl	.-8      	; 0x22c <.L1^B17>
+ 234:	81 70       	andi	r24, 0x01	; 1
+ 236:	fa 01       	movw	r30, r20
+ 238:	80 83       	st	Z, r24
+ 23a:	08 95       	ret
+
+0000023c <.L44>:
+ 23c:	83 30       	cpi	r24, 0x03	; 3
+ 23e:	31 f4       	brne	.+12     	; 0x24c <.L52>
+ 240:	80 b3       	in	r24, 0x10	; 16
+ 242:	f2 cf       	rjmp	.-28     	; 0x228 <.L50>
+
+00000244 <.L43>:
+ 244:	83 b3       	in	r24, 0x13	; 19
+ 246:	f0 cf       	rjmp	.-32     	; 0x228 <.L50>
+
+00000248 <.L51>:
+ 248:	89 b3       	in	r24, 0x19	; 25
+ 24a:	ee cf       	rjmp	.-36     	; 0x228 <.L50>
+
+0000024c <.L52>:
+ 24c:	08 95       	ret
+
+0000024e <DIO_TogglePin>:
+ 24e:	82 30       	cpi	r24, 0x02	; 2
+ 250:	b9 f0       	breq	.+46     	; 0x280 <.L54>
+ 252:	58 f4       	brcc	.+22     	; 0x26a <.L55>
+ 254:	81 15       	cp	r24, r1
+ 256:	e9 f0       	breq	.+58     	; 0x292 <.L61>
+ 258:	88 b3       	in	r24, 0x18	; 24
+ 25a:	21 e0       	ldi	r18, 0x01	; 1
+ 25c:	01 c0       	rjmp	.+2      	; 0x260 <.L2^B18>
+
+0000025e <.L1^B18>:
+ 25e:	22 0f       	add	r18, r18
+
+00000260 <.L2^B18>:
+ 260:	6a 95       	dec	r22
+ 262:	ea f7       	brpl	.-6      	; 0x25e <.L1^B18>
+ 264:	82 27       	eor	r24, r18
+ 266:	88 bb       	out	0x18, r24	; 24
+ 268:	08 95       	ret
+
+0000026a <.L55>:
+ 26a:	83 30       	cpi	r24, 0x03	; 3
+ 26c:	d9 f4       	brne	.+54     	; 0x2a4 <.L62>
+ 26e:	82 b3       	in	r24, 0x12	; 18
+ 270:	21 e0       	ldi	r18, 0x01	; 1
+ 272:	01 c0       	rjmp	.+2      	; 0x276 <.L2^B19>
+
+00000274 <.L1^B19>:
+ 274:	22 0f       	add	r18, r18
+
+00000276 <.L2^B19>:
+ 276:	6a 95       	dec	r22
+ 278:	ea f7       	brpl	.-6      	; 0x274 <.L1^B19>
+ 27a:	82 27       	eor	r24, r18
+ 27c:	82 bb       	out	0x12, r24	; 18
+ 27e:	08 95       	ret
+
+00000280 <.L54>:
+ 280:	85 b3       	in	r24, 0x15	; 21
+ 282:	21 e0       	ldi	r18, 0x01	; 1
+ 284:	01 c0       	rjmp	.+2      	; 0x288 <.L2^B20>
+
+00000286 <.L1^B20>:
+ 286:	22 0f       	add	r18, r18
+
+00000288 <.L2^B20>:
+ 288:	6a 95       	dec	r22
+ 28a:	ea f7       	brpl	.-6      	; 0x286 <.L1^B20>
+ 28c:	82 27       	eor	r24, r18
+ 28e:	85 bb       	out	0x15, r24	; 21
+ 290:	08 95       	ret
+
+00000292 <.L61>:
+ 292:	8b b3       	in	r24, 0x1b	; 27
+ 294:	21 e0       	ldi	r18, 0x01	; 1
+ 296:	01 c0       	rjmp	.+2      	; 0x29a <.L2^B21>
+
+00000298 <.L1^B21>:
+ 298:	22 0f       	add	r18, r18
+
+0000029a <.L2^B21>:
+ 29a:	6a 95       	dec	r22
+ 29c:	ea f7       	brpl	.-6      	; 0x298 <.L1^B21>
+ 29e:	82 27       	eor	r24, r18
+ 2a0:	8b bb       	out	0x1b, r24	; 27
+ 2a2:	08 95       	ret
+
+000002a4 <.L62>:
+ 2a4:	08 95       	ret
+
+000002a6 <DIO_InitGroup>:
+ 2a6:	82 30       	cpi	r24, 0x02	; 2
+ 2a8:	49 f0       	breq	.+18     	; 0x2bc <.L64>
+ 2aa:	20 f4       	brcc	.+8      	; 0x2b4 <.L65>
+ 2ac:	81 15       	cp	r24, r1
+ 2ae:	41 f0       	breq	.+16     	; 0x2c0 <.L71>
+ 2b0:	67 bb       	out	0x17, r22	; 23
+ 2b2:	08 95       	ret
+
+000002b4 <.L65>:
+ 2b4:	83 30       	cpi	r24, 0x03	; 3
+ 2b6:	31 f4       	brne	.+12     	; 0x2c4 <.L72>
+ 2b8:	61 bb       	out	0x11, r22	; 17
+ 2ba:	08 95       	ret
+
+000002bc <.L64>:
+ 2bc:	64 bb       	out	0x14, r22	; 20
+ 2be:	08 95       	ret
+
+000002c0 <.L71>:
+ 2c0:	6a bb       	out	0x1a, r22	; 26
+ 2c2:	08 95       	ret
+
+000002c4 <.L72>:
+ 2c4:	08 95       	ret
+
+000002c6 <DIO_WriteGroup>:
+ 2c6:	82 30       	cpi	r24, 0x02	; 2
+ 2c8:	49 f0       	breq	.+18     	; 0x2dc <.L74>
+ 2ca:	20 f4       	brcc	.+8      	; 0x2d4 <.L75>
+ 2cc:	81 15       	cp	r24, r1
+ 2ce:	41 f0       	breq	.+16     	; 0x2e0 <.L81>
+ 2d0:	68 bb       	out	0x18, r22	; 24
+ 2d2:	08 95       	ret
+
+000002d4 <.L75>:
+ 2d4:	83 30       	cpi	r24, 0x03	; 3
+ 2d6:	31 f4       	brne	.+12     	; 0x2e4 <.L82>
+ 2d8:	62 bb       	out	0x12, r22	; 18
+ 2da:	08 95       	ret
+
+000002dc <.L74>:
+ 2dc:	65 bb       	out	0x15, r22	; 21
+ 2de:	08 95       	ret
+
+000002e0 <.L81>:
+ 2e0:	6b bb       	out	0x1b, r22	; 27
+ 2e2:	08 95       	ret
+
+000002e4 <.L82>:
+ 2e4:	08 95       	ret
+
+000002e6 <DIO_ReadGroup>:
+ 2e6:	82 30       	cpi	r24, 0x02	; 2
+ 2e8:	69 f0       	breq	.+26     	; 0x304 <.L84>
+ 2ea:	30 f4       	brcc	.+12     	; 0x2f8 <.L85>
+ 2ec:	81 15       	cp	r24, r1
+ 2ee:	71 f0       	breq	.+28     	; 0x30c <.L91>
+ 2f0:	86 b3       	in	r24, 0x16	; 22
+ 2f2:	fb 01       	movw	r30, r22
+ 2f4:	80 83       	st	Z, r24
+ 2f6:	08 95       	ret
+
+000002f8 <.L85>:
+ 2f8:	83 30       	cpi	r24, 0x03	; 3
+ 2fa:	61 f4       	brne	.+24     	; 0x314 <.L92>
+ 2fc:	80 b3       	in	r24, 0x10	; 16
+ 2fe:	fb 01       	movw	r30, r22
+ 300:	80 83       	st	Z, r24
+ 302:	08 95       	ret
+
+00000304 <.L84>:
+ 304:	83 b3       	in	r24, 0x13	; 19
+ 306:	fb 01       	movw	r30, r22
+ 308:	80 83       	st	Z, r24
+ 30a:	08 95       	ret
+
+0000030c <.L91>:
+ 30c:	89 b3       	in	r24, 0x19	; 25
+ 30e:	fb 01       	movw	r30, r22
+ 310:	80 83       	st	Z, r24
+ 312:	08 95       	ret
+
+00000314 <.L92>:
+ 314:	08 95       	ret
+
+00000316 <main>:
+ 316:	0e 94 36 00 	call	0x6c	; 0x6c <BUZZER_Init>
+
+0000031a <.L2>:
+ 31a:	0e 94 40 00 	call	0x80	; 0x80 <BUZZER_On>
+ 31e:	2f ef       	ldi	r18, 0xFF	; 255
+ 320:	89 e6       	ldi	r24, 0x69	; 105
+ 322:	98 e1       	ldi	r25, 0x18	; 24
+
+00000324 <.L1^B1>:
+ 324:	21 50       	subi	r18, 0x01	; 1
+ 326:	80 40       	sbci	r24, 0x00	; 0
+ 328:	90 40       	sbci	r25, 0x00	; 0
+ 32a:	e1 f7       	brne	.-8      	; 0x324 <.L1^B1>
+ 32c:	00 c0       	rjmp	.+0      	; 0x32e <L0^A>
+
+0000032e <L0^A>:
+ 32e:	00 00       	nop
+ 330:	0e 94 45 00 	call	0x8a	; 0x8a <BUZZER_Off>
+ 334:	2f ef       	ldi	r18, 0xFF	; 255
+ 336:	89 e6       	ldi	r24, 0x69	; 105
+ 338:	98 e1       	ldi	r25, 0x18	; 24
+
+0000033a <.L1^B2>:
+ 33a:	21 50       	subi	r18, 0x01	; 1
+ 33c:	80 40       	sbci	r24, 0x00	; 0
+ 33e:	90 40       	sbci	r25, 0x00	; 0
+ 340:	e1 f7       	brne	.-8      	; 0x33a <.L1^B2>
+ 342:	00 c0       	rjmp	.+0      	; 0x344 <L0^A>
+
+00000344 <L0^A>:
+ 344:	00 00       	nop
+ 346:	e9 cf       	rjmp	.-46     	; 0x31a <.L2>
+
+00000348 <_exit>:
+ 348:	f8 94       	cli
+
+0000034a <__stop_program>:
+ 34a:	ff cf       	rjmp	.-2      	; 0x34a <__stop_program>
